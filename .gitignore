@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+.shots/
+.tmp-sim/*
+!.tmp-sim/package.json
+.tmp-*.log
+.tmp-debug*.txt
+tmp/
+*.local
+.DS_Store

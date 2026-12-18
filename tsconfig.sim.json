@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "jsx": "react-jsx",
+    "outDir": ".tmp-sim",
+    "rootDir": ".",
+    "noEmit": false,
+    "resolveJsonModule": true,
+    "lib": ["ES2022", "DOM"],
+    "types": []
+  },
+  "files": ["scripts/simulate.ts", "scripts/debug.ts"]
+}

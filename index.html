@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0806" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="锻刀大赛 · 炽刃：一款沉浸式 3D 锻刀竞技模拟游戏。选材、锻打、淬火、研磨、装柄，在评审与实战测试中夺取冠军。"
+    />
+    <title>锻刀大赛 · 炽刃 | FORGED IN FIRE</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #0b0806;
+        color: #f5ede2;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 58%, #3a1509 0%, #120b08 48%, #070504 100%);
+        z-index: 9999;
+        transition: opacity 0.6s ease;
+        font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      }
+      #boot-splash.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot-splash .boot-mark {
+        text-align: center;
+        letter-spacing: 0.3em;
+      }
+      #boot-splash .boot-mark b {
+        display: block;
+        font-size: 42px;
+        color: #ffb25a;
+        text-shadow: 0 0 28px rgba(255, 120, 30, 0.6);
+        letter-spacing: 0.18em;
+        margin-bottom: 14px;
+      }
+      #boot-splash .boot-mark span {
+        font-size: 12px;
+        color: #c9b8a5;
+        letter-spacing: 0.46em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot-splash">
+      <div class="boot-mark">
+        <b>锻刀大赛</b>
+        <span>正在点燃炉火…</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1469 @@
+/* ==========================================================================
+   响应式适配
+   ========================================================================== */
+@media (max-width: 1480px) {
+  .workbench {
+    width: min(492px, 40vw);
+  }
+  .forge-layout .rivals,
+  .rivals {
+    width: 282px;
+  }
+  .forge-layout .buildCard,
+  .buildCard {
+    width: 300px;
+  }
+  .judgeDetail {
+    width: 472px;
+  }
+  .judgingScreen.has-detail .judgingMain {
+    right: 516px;
+  }
+  .testsPanel {
+    width: min(506px, 42vw);
+  }
+  .finaleCard {
+    width: min(500px, 38vw);
+  }
+}
+
+@media (max-width: 1300px) {
+  .topbar {
+    padding: 0 18px;
+    gap: 10px;
+  }
+  .brandWords__en {
+    display: none;
+  }
+  .topbar__center {
+    gap: 14px;
+  }
+  .topbar__roundTitle {
+    font-size: 16px;
+  }
+  .topbar__round--static .topbar__roundTitle {
+    font-size: 14.5px;
+  }
+  .icon-btn {
+    padding: 0 9px;
+  }
+  .icon-btn__label {
+    display: none;
+  }
+  .timer {
+    min-width: 140px;
+    padding: 5px 11px 6px 12px;
+  }
+  .timer__digits {
+    font-size: 25px;
+  }
+  .workbench {
+    width: min(456px, 41vw);
+    right: 18px;
+  }
+  .forge-layout .rivals,
+  .rivals {
+    left: 18px;
+    width: 260px;
+  }
+  .forge-layout .buildCard,
+  .buildCard {
+    left: 18px;
+    width: 278px;
+  }
+  .forge-layout .rivals {
+    top: 12px;
+  }
+  .forge-layout .buildCard {
+    bottom: 12px;
+  }
+  .rivalRow__style {
+    display: none;
+  }
+  .topbar__live {
+    display: none;
+  }
+  .titleHero {
+    max-width: 720px;
+  }
+  .titleTicket {
+    width: 100%;
+  }
+  .titleSideMark {
+    display: none;
+  }
+  .castScreen {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .castCard {
+    padding: 12px 12px 10px;
+  }
+  .castCard__bio {
+    -webkit-line-clamp: 3;
+    min-height: 58px;
+  }
+  .revealLeft {
+    left: 22px;
+    width: 280px;
+  }
+  .revealPanel {
+    right: 18px;
+    width: min(540px, 45vw);
+  }
+  .judgeDetail {
+    right: 18px;
+    width: 450px;
+  }
+  .judgingScreen.has-detail .judgingMain {
+    right: 486px;
+  }
+  .judgingHead,
+  .judgingMain {
+    left: 22px;
+  }
+  .judgingScreen.has-detail .judgingMain {
+    padding-right: 2px;
+  }
+  .judgeScore {
+    width: 47px;
+  }
+  .scoreRow__total {
+    width: 64px;
+  }
+  .scoreRow__who b {
+    font-size: 14px;
+  }
+  .testsBoard {
+    left: 18px;
+  }
+  .testsPanel {
+    right: 18px;
+    width: min(478px, 42vw);
+  }
+  .finaleHero {
+    left: 26px;
+    width: 53vw;
+  }
+  .finaleCard {
+    right: 18px;
+    width: min(474px, 38vw);
+  }
+}
+
+/* ------------------------------ ≤ 1100px ------------------------------ */
+@media (max-width: 1100px) {
+  .castGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .castCard__bio {
+    -webkit-line-clamp: 3;
+    min-height: 0;
+  }
+  .castBottom {
+    grid-template-columns: 1fr;
+  }
+  .castBriefing {
+    max-height: none;
+  }
+  .castCta__actions .btn--xl {
+    flex: 1 1 100%;
+  }
+  .revealLeft {
+    width: 250px;
+  }
+  .revealPanel {
+    width: min(510px, 48vw);
+  }
+  .judgeDetail {
+    width: 408px;
+  }
+  .judgingScreen.has-detail .judgingMain {
+    right: 442px;
+  }
+  .judgeScore {
+    width: 42px;
+    padding: 4px 2px 3px;
+  }
+  .judgeScore em {
+    display: none;
+  }
+  .judgeScore b {
+    font-size: 15px;
+  }
+  .scoreRow__who em {
+    display: none;
+  }
+  .scoreRow__total b {
+    font-size: 20px;
+  }
+  .finaleCard {
+    width: 43vw;
+  }
+  .finaleHero {
+    width: 49vw;
+  }
+}
+
+/* ------------------------------ ≤ 980px：移动端/竖屏平板 ------------------------------ */
+@media (max-width: 980px) {
+  :root {
+    --topbar-h: 58px;
+    --ticker-h: 32px;
+  }
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .brandEmblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px 4px 11px 4px;
+  }
+  .brandWords__cn {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+  }
+  .topbar__center {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .topbar__round {
+    display: none;
+  }
+  .topbar__center .timer {
+    display: grid;
+  }
+  .topbar__round--static {
+    display: flex;
+    text-align: right;
+  }
+  .topbar__round--static .topbar__kicker {
+    font-size: 9px;
+  }
+  .topbar__round--static .topbar__roundTitle {
+    font-size: 12.5px;
+    max-width: 42vw;
+  }
+  .topbar__actions {
+    gap: 4px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  .icon-btn--pause {
+    display: inline-flex;
+  }
+  .timer {
+    min-width: 122px;
+    padding: 4px 9px 5px 10px;
+    column-gap: 8px;
+  }
+  .timer__label {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+  .timer__digits {
+    font-size: 22px;
+  }
+  .ticker__sponsor {
+    display: none;
+  }
+  .ticker__tag {
+    padding: 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .ticker__viewport {
+    padding: 0 10px;
+  }
+  .ticker__text {
+    font-size: 11.5px;
+  }
+
+  /* 标题 */
+  .titleScreen__scrim {
+    background:
+      linear-gradient(180deg, rgba(5, 4, 3, 0.86) 0%, rgba(5, 4, 3, 0.72) 40%, rgba(5, 4, 3, 0.9) 100%);
+  }
+  .titleHero {
+    max-width: none;
+    padding: 20px 18px 28px;
+    justify-content: flex-start;
+  }
+  .titleLogo {
+    gap: 0 12px;
+    margin-top: 6px;
+  }
+  .titleLogo__cn {
+    font-size: clamp(48px, 13vw, 86px);
+  }
+  .titleLogo__stamp {
+    font-size: clamp(34px, 9vw, 60px);
+    border-radius: 9px;
+    transform: rotate(-4deg) translateY(-4px);
+  }
+  .titleLogo__en {
+    margin-top: 9px;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+  .titleHero__tagline {
+    margin: 14px 0 15px 2px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .titleTicket {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    border-radius: 16px;
+  }
+  .titleTicket__stub {
+    width: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 9px;
+    padding: 9px 14px;
+    border-right: none;
+    border-bottom: 1px dashed rgba(255, 200, 150, 0.3);
+  }
+  .titleTicket__stub b {
+    font-size: 26px;
+  }
+  .titleTicket__stub em {
+    margin-left: auto;
+  }
+  .titleTicket__main {
+    padding: 12px 13px 11px;
+  }
+  .titleTicket__themeName {
+    font-size: 18px;
+  }
+  .titleTicket__career {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    padding: 10px 13px;
+    border-left: none;
+    border-top: 1px dashed rgba(255, 200, 150, 0.22);
+  }
+  .careerStat b {
+    min-width: 0;
+  }
+  .careerLast {
+    width: 100%;
+    padding-top: 6px;
+  }
+  .titleActions {
+    margin: 16px 0 0 0;
+    gap: 8px;
+  }
+  .titleActions__start {
+    width: 100%;
+    min-width: 0;
+  }
+  .titleActions .btn--ghost {
+    flex: 1 1 0;
+  }
+  .titleHero__meta {
+    margin: 14px 0 0 2px;
+    font-size: 11px;
+    gap: 5px 12px;
+  }
+
+  /* 赛前亮相 */
+  .castScreen {
+    padding: 12px 14px 20px;
+    gap: 11px;
+  }
+  .castHead {
+    align-items: flex-start;
+  }
+  .castHead__title {
+    font-size: clamp(26px, 6vw, 34px);
+  }
+  .castHead__format {
+    display: none;
+  }
+  .castGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .castCard {
+    padding: 11px 11px 10px;
+    gap: 7px;
+  }
+  .castCard__head {
+    gap: 9px;
+  }
+  .castCard__quote {
+    display: none;
+  }
+  .castBottom {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .castBriefing,
+  .castCta {
+    padding: 13px 13px;
+    border-radius: 15px;
+  }
+  .castBriefing__tips {
+    grid-template-columns: 1fr;
+  }
+  .castCta__rounds {
+    grid-template-columns: 1fr;
+  }
+  .castRound {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    column-gap: 8px;
+    align-items: baseline;
+  }
+  .castRound em {
+    grid-column: 2;
+  }
+
+  /* 武器揭晓 */
+  .revealScreen {
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(5, 4, 3, 0.82) 0%, rgba(5, 4, 3, 0.7) 40%, rgba(5, 4, 3, 0.94) 100%);
+  }
+  .revealLeft {
+    position: static;
+    width: auto;
+    padding: 12px 14px 0;
+    pointer-events: auto;
+    gap: 9px;
+  }
+  .revealLeft__stamp b {
+    font-size: 34px;
+  }
+  .revealLeft__stamp em {
+    display: none;
+  }
+  .revealLeft__matchup {
+    margin-top: 2px;
+    padding: 10px 12px;
+  }
+  .revealLeft__host {
+    display: none;
+  }
+  .revealPanel {
+    position: static;
+    width: auto;
+    margin: 11px 12px 16px;
+    padding: 16px 15px 0;
+    overflow: visible;
+    border-radius: 18px;
+  }
+  .revealPanel__name {
+    font-size: 30px;
+  }
+  .revealSection--fit {
+    padding: 10px 10px;
+  }
+  .revealCta {
+    position: static;
+    margin: 15px -15px 0;
+    padding: 14px 15px 16px;
+  }
+  .revealSpecs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .revealReqs {
+    grid-template-columns: 1fr;
+  }
+
+  /* 锻造：底部操作台 + 顶部选手条 */
+  .forge-layout .rivals {
+    display: block;
+    left: 10px;
+    right: 10px;
+    top: 8px;
+    width: auto;
+    padding: 8px 9px 7px;
+    border-radius: 13px;
+  }
+  .rivals__head {
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .rivals__title {
+    font-size: 14px;
+    margin-top: 1px;
+  }
+  .rivals__live {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .rivals__list {
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .rivalRow {
+    flex: 0 0 184px;
+    padding: 6px 7px;
+    gap: 7px;
+  }
+  .rivalRow__style {
+    display: none;
+  }
+  .rivalRow__bottom {
+    font-size: 10px;
+  }
+  .forge-layout .buildCard {
+    display: none;
+  }
+  .workbench {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    height: min(63%, 610px);
+    border-radius: 18px;
+  }
+  .workbench__head {
+    padding: 10px 14px 8px;
+  }
+  .workbench__head--final {
+    padding-top: 10px;
+  }
+  .workbench__finalBanner > strong {
+    font-size: 17px;
+  }
+  .workbench__finalBanner > em {
+    display: none;
+  }
+  .stepTrail__item em {
+    font-size: 10px;
+  }
+  .stepTrail__item:not(.is-active) em {
+    display: none;
+  }
+  .stepTrail__item.is-done {
+    flex: 0 0 auto;
+  }
+  .stepTrail__item.is-active {
+    flex: 0 0 auto;
+  }
+  .stepTrail__line {
+    margin: 0 4px;
+  }
+  .step {
+    padding: 14px 14px 0;
+  }
+  .stepIntro {
+    margin-bottom: 10px;
+  }
+  .stepIntro__title {
+    font-size: 22px;
+  }
+  .stepIntro__desc {
+    font-size: 12.5px;
+    line-height: 1.65;
+    margin-top: 6px;
+  }
+  .step .ctaBar {
+    margin: 16px -14px 0;
+    padding: 12px 14px 16px;
+  }
+  .ctaBar__btn {
+    height: 50px;
+    font-size: 15px;
+  }
+  .techGrid,
+  .mediumGrid,
+  .finishGrid,
+  .guardGrid,
+  .handleGrid {
+    gap: 7px;
+  }
+  .detailBox__lore {
+    display: none;
+  }
+  .mg__title {
+    font-size: 22px;
+  }
+  .mg__hitBtn {
+    height: 54px;
+    font-size: 17px;
+  }
+  .heat__dial {
+    max-width: 318px;
+  }
+  .testBrief__title {
+    font-size: 27px;
+  }
+  .testBrief__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 测试 */
+  .testsScreen {
+    overflow-y: auto;
+    padding: 10px 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(4, 3, 2, 0.78), rgba(4, 3, 2, 0.93));
+  }
+  .testsBoard {
+    position: static;
+    width: auto;
+    flex-shrink: 0;
+  }
+  .testsBoard__rows {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .testsBoard__row {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .testsBoard__test {
+    flex: 1 1 calc(100% - 40px);
+  }
+  .testsBoard__score {
+    flex: 1 1 0;
+    width: auto;
+  }
+  .testsPanel {
+    position: static;
+    width: auto;
+    flex-shrink: 0;
+    padding: 16px 16px 0;
+    overflow: visible;
+    border-radius: 18px;
+  }
+  .testsPanel .ctaBar {
+    position: static;
+    margin: 14px -16px 0;
+    padding: 12px 16px 16px;
+  }
+  .testResult__pending {
+    min-height: 300px;
+    padding: 28px 12px;
+  }
+
+  /* 评审 */
+  .judgingScreen {
+    overflow-y: auto;
+    padding-bottom: 18px;
+    background: linear-gradient(180deg, rgba(4, 3, 2, 0.86), rgba(4, 3, 2, 0.94));
+  }
+  .judgingHead {
+    position: static;
+    padding: 10px 14px 0;
+  }
+  .judgingHead h1 {
+    font-size: 32px;
+  }
+  .judgingHead p {
+    font-size: 12px;
+  }
+  .judgingMain,
+  .judgingScreen.has-detail .judgingMain {
+    position: static;
+    overflow: visible;
+    padding: 12px 12px 0;
+    height: auto;
+  }
+  .judgeDetail {
+    position: static;
+    width: auto;
+    margin: 12px 12px 0;
+    overflow: visible;
+  }
+  .judgeDetail__scroll {
+    overflow: visible;
+    padding: 12px 13px 14px;
+  }
+  .judgeIntro {
+    padding: 14px 13px;
+    border-radius: 17px;
+  }
+  .judgeIntro__host p {
+    font-size: 14px;
+  }
+  .judgeIntro__judges {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .judgeCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 10px 11px;
+  }
+  .judgeCard__glyph {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    grid-row: 1 / span 2;
+  }
+  .judgeCard__body {
+    grid-column: 2;
+  }
+  .judgeCard__body b {
+    font-size: 15px;
+  }
+  .judgeCard__body p {
+    margin-top: 3px;
+    font-size: 11.5px;
+  }
+  .judgeCard__weight {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+  .judgeIntro__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .judgeIntro__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .judgeIntro__foot .btn {
+    width: 100%;
+  }
+  .scoreBoard,
+  .finalTestsBoard {
+    padding: 13px 12px;
+    border-radius: 17px;
+  }
+  .scoreBoard__head h2 {
+    font-size: 20px;
+  }
+  .scoreRow {
+    flex-wrap: wrap;
+    row-gap: 7px;
+    padding: 9px 9px;
+  }
+  .scoreRow__rank {
+    width: 18px;
+  }
+  .scoreRow__who {
+    flex: 1 1 auto;
+  }
+  .scoreRow__who em {
+    display: block;
+  }
+  .scoreRow__total {
+    width: auto;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    border-left: none;
+    padding-left: 0;
+  }
+  .scoreRow__total b {
+    font-size: 22px;
+  }
+  .scoreRow__judges {
+    order: 6;
+    width: 100%;
+    gap: 5px;
+  }
+  .judgeScore {
+    flex: 1 1 0;
+    width: auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 4px;
+  }
+  .judgeScore b {
+    margin-top: 0;
+    font-size: 16px;
+  }
+  .judgeScore em {
+    display: block;
+    font-size: 9px;
+  }
+  .scoreBoard__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .scoreBoard__foot .btn {
+    width: 100%;
+  }
+  .scoreBoard__waiting {
+    justify-content: center;
+  }
+  .ftBoard__row {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    padding: 8px 8px;
+    gap: 6px;
+  }
+  .ftBoard__row--head {
+    padding: 2px 8px 4px;
+  }
+  .ftBoard__test b {
+    font-size: 11.5px;
+  }
+  .ftBoard__score b {
+    font-size: 21px;
+  }
+  .ftBoard__sumRow .ftBoard__score b {
+    font-size: 22px;
+  }
+  .qualifierGrid {
+    grid-template-columns: 1fr;
+  }
+  .qualifierCard {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    text-align: left;
+    align-items: center;
+    column-gap: 10px;
+    padding: 11px 12px;
+  }
+  .qualifierCard .stamp {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  .qualifierCard .glyph {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .qualifierCard__name {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .qualifierCard__score {
+    grid-column: 3;
+    justify-self: end;
+  }
+  .eliminatedCard {
+    flex-wrap: wrap;
+    padding: 13px 12px;
+  }
+  .eliminatedCard > .stamp {
+    top: 11px;
+    right: 11px;
+  }
+  .eliminatedCard__who {
+    flex: 1 1 160px;
+  }
+  .eliminatedCard__score {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  }
+  .eliminatedCard__score b {
+    font-size: 22px;
+  }
+  .championBanner {
+    padding: 18px 13px 15px;
+  }
+  .championBanner h2 {
+    font-size: 32px;
+  }
+  .finalCompare {
+    padding: 11px 10px;
+  }
+  .finalCompare__row {
+    flex-wrap: wrap;
+    row-gap: 5px;
+    padding: 9px 8px;
+    gap: 7px;
+  }
+  .finalCompare__part {
+    display: none;
+  }
+  .finalCompare__total {
+    margin-left: auto;
+  }
+  .verdict__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .verdict__foot .btn {
+    width: 100%;
+  }
+
+  /* 终章 */
+  .finaleScreen {
+    overflow-y: auto;
+    padding: 12px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: linear-gradient(180deg, rgba(5, 4, 3, 0.8) 0%, rgba(5, 4, 3, 0.86) 60%, rgba(5, 4, 3, 0.96) 100%);
+  }
+  .finaleHero,
+  .finaleCard {
+    position: static;
+    width: auto;
+  }
+  .finaleHero {
+    padding: 8px 3px 0;
+    gap: 11px;
+  }
+  .finaleTitle--gold {
+    font-size: clamp(78px, 23vw, 124px);
+  }
+  .finaleTitle--silver {
+    font-size: clamp(68px, 20vw, 108px);
+  }
+  .finaleTitle--ember {
+    font-size: clamp(62px, 18vw, 98px);
+  }
+  .finaleNameRow h2 {
+    font-size: 22px;
+  }
+  .finaleQuote {
+    padding: 10px 11px;
+  }
+  .finaleQuote p {
+    font-size: 13px;
+  }
+  .finaleActions .btn--xl {
+    width: 100%;
+  }
+  .finaleActions .btn--ghost {
+    flex: 1 1 0;
+  }
+  .finaleCard {
+    overflow: visible;
+    padding: 15px 14px 13px;
+    border-radius: 18px;
+  }
+  .finaleCard__foot {
+    margin-top: 4px;
+  }
+
+  /* 模态框 */
+  .modalContent,
+  .modalContent--codex,
+  .modalContent--help,
+  .modalContent--settings,
+  .modalContent--pause {
+    width: calc(100vw - 20px);
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+  .modalContent--codex {
+    height: 92vh;
+  }
+  .modalContent__head {
+    padding: 12px 13px 10px;
+    gap: 9px;
+  }
+  .modalContent__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .modalContent__title {
+    font-size: 19px;
+  }
+  .modalContent__subtitle {
+    display: none;
+  }
+  .modalClose {
+    width: 34px;
+    height: 34px;
+  }
+  .modalContent__body {
+    padding: 12px 13px 14px;
+  }
+  .modalContent__foot {
+    padding: 10px 13px;
+  }
+  .modalContent__foot .btn {
+    width: 100%;
+  }
+  .codexTabs__list {
+    padding: 7px 10px 0;
+  }
+  .codexTabs__trigger {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .codexTabs__content {
+    padding: 12px 12px 18px;
+  }
+  .codexSteelGrid,
+  .codexMediumGrid,
+  .codexTechGrid,
+  .codexRulesGrid,
+  .codexThemeGrid,
+  .helpGrid {
+    grid-template-columns: 1fr;
+  }
+  .codexMatGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .codexJudgeGrid {
+    grid-template-columns: 1fr;
+  }
+  .codexWeapon__cols {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .codexWeapon__body {
+    padding: 10px 11px 12px 15px;
+  }
+  .revealSpecs--compact {
+    grid-template-columns: 1fr 1fr;
+  }
+  .settingsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .settingsRow__control {
+    width: 100%;
+  }
+  .settingsRow--inline {
+    flex-direction: row;
+    align-items: center;
+  }
+  .difficultyGrid {
+    grid-template-columns: 1fr;
+  }
+  .pauseSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pauseSummary__timer {
+    grid-column: 1 / -1;
+  }
+  .pauseActions {
+    grid-template-columns: 1fr;
+  }
+  .modalContent--pause .modalContent__body {
+    overflow-y: auto;
+  }
+}
+
+/* ------------------------------ ≤ 640px ------------------------------ */
+@media (max-width: 640px) {
+  .topbar__roundTitle em {
+    display: none;
+  }
+  .topbar__round--static .topbar__roundTitle {
+    max-width: 34vw;
+  }
+  .brandWords__cn {
+    font-size: 16px;
+  }
+  .topbar {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .app--forge .topbar__actions .icon-btn[title='玩法说明'],
+  .app--finalForge .topbar__actions .icon-btn[title='玩法说明'],
+  .app--finalTests .topbar__actions .icon-btn[title='玩法说明'] {
+    display: none;
+  }
+  .topbar .timer {
+    min-width: 108px;
+    padding: 4px 8px 5px 9px;
+    column-gap: 7px;
+  }
+  .topbar .timer__label {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+  }
+  .topbar .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .brandWords__cn {
+    font-size: 16px;
+  }
+  .brandEmblem {
+    width: 31px;
+    height: 31px;
+  }
+  .titleHero {
+    padding: 14px 14px 24px;
+  }
+  .titleHero__kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .titleHero__kickerEn {
+    display: none;
+  }
+  .titleLogo__cn {
+    font-size: clamp(44px, 14vw, 72px);
+  }
+  .titleLogo__stamp {
+    font-size: clamp(32px, 10vw, 50px);
+  }
+  .titleActions .btn--ghost {
+    flex: 1 1 100%;
+  }
+  .titleHero__meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .castGrid {
+    grid-template-columns: 1fr;
+  }
+  .castCard__bio {
+    -webkit-line-clamp: 3;
+    min-height: 0;
+  }
+  .castCard__head .glyph {
+    width: 54px;
+    height: 54px;
+    font-size: 23px;
+  }
+  .castHead__title {
+    font-size: 26px;
+  }
+  .castHead__sub {
+    font-size: 11.5px;
+  }
+  .forge-layout .rivals {
+    top: 6px;
+    left: 8px;
+    right: 8px;
+  }
+  .rivals__head .eyebrow {
+    display: none;
+  }
+  .rivalRow {
+    flex-basis: 168px;
+  }
+  .workbench {
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    height: 64%;
+  }
+  .steelGrid,
+  .techGrid,
+  .mediumGrid,
+  .finishGrid,
+  .guardGrid,
+  .handleGrid {
+    gap: 6px;
+  }
+  .steelCard {
+    padding: 8px 7px 8px 0;
+    gap: 7px;
+  }
+  .steelCard__name {
+    font-size: 11.5px;
+  }
+  .steelCard__meta {
+    font-size: 9.5px;
+  }
+  .techCard {
+    padding: 9px 9px 8px;
+  }
+  .techCard__nameRow strong {
+    font-size: 12.5px;
+  }
+  .techCard__desc {
+    font-size: 11px;
+    -webkit-line-clamp: 3;
+  }
+  .mediumCard {
+    padding: 9px;
+  }
+  .mediumCard__desc {
+    -webkit-line-clamp: 3;
+  }
+  .angleGrid {
+    grid-template-columns: 1fr;
+  }
+  .angleCard {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+  }
+  .angleCard__deg {
+    grid-row: 1 / span 2;
+    font-size: 26px;
+  }
+  .angleCard__chips {
+    grid-column: 2;
+  }
+  .materialCard {
+    padding: 8px 26px 8px 8px;
+    gap: 6px;
+  }
+  .materialCard__stats i:nth-child(3) {
+    display: none;
+  }
+  .mg__subtitle {
+    font-size: 11.5px;
+  }
+  .mg__counter {
+    padding: 6px 9px 5px;
+  }
+  .mg__counter b {
+    font-size: 22px;
+  }
+  .mg__hitBtn kbd {
+    display: none;
+  }
+  .mg__hitBtn {
+    justify-content: center;
+  }
+  .heat__dial {
+    max-width: 288px;
+  }
+  .previewCard__head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .previewCard__score {
+    text-align: left;
+  }
+  .previewCard__score em {
+    max-width: none;
+  }
+  .previewCard__meters,
+  .detailBox__meters {
+    grid-template-columns: 1fr;
+  }
+  .ctaBar__btn {
+    white-space: normal;
+    line-height: 1.3;
+    height: auto;
+    min-height: 50px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .testBrief__grid {
+    grid-template-columns: 1fr;
+  }
+  .testResult__score {
+    font-size: 60px;
+  }
+  .testsBoard__rows {
+    grid-template-columns: 1fr;
+  }
+  .testsBoard__row {
+    flex-wrap: nowrap;
+  }
+  .testsBoard__test {
+    flex: 1;
+  }
+  .testsBoard__score {
+    flex: 0 0 38px;
+  }
+  .finaleHero__eyebrow {
+    font-size: 10px;
+  }
+  .finaleActions .btn--ghost {
+    flex: 1 1 100%;
+  }
+  .finaleWeaponCard {
+    flex-wrap: wrap;
+  }
+  .finaleWeaponCard__score {
+    margin-left: 47px;
+    text-align: left;
+  }
+  .finaleJourney {
+    grid-template-columns: 1fr;
+  }
+  .finaleTest b {
+    font-size: 19px;
+  }
+  .codexMatGrid {
+    grid-template-columns: 1fr;
+  }
+  .revealLeft__matchup .matchupSide em {
+    display: none;
+  }
+  .modalContent__title {
+    font-size: 17.5px;
+  }
+  .helpCard {
+    padding: 12px 12px;
+  }
+  .codexWeapon__summary h3 {
+    font-size: 14.5px;
+  }
+  .codexWeapon__summary span {
+    display: none;
+  }
+  .pauseSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------ 矮屏优化 ------------------------------ */
+@media (max-height: 820px) and (min-width: 981px) {
+  .titleHero {
+    padding-top: 8px;
+    padding-bottom: 14px;
+    gap: 0;
+  }
+  .titleHero__tagline {
+    margin: 12px 0 14px 4px;
+    font-size: 16.5px;
+  }
+  .titleLogo__cn {
+    font-size: clamp(56px, 6.6vw, 98px);
+  }
+  .titleLogo__stamp {
+    font-size: clamp(40px, 4.6vw, 72px);
+  }
+  .titleTicket__main {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .titleActions {
+    margin-top: 14px;
+  }
+  .titleHero__meta {
+    margin-top: 12px;
+  }
+  .castScreen {
+    gap: 9px;
+    padding-top: 10px;
+    padding-bottom: 14px;
+  }
+  .castCard {
+    gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 9px;
+  }
+  .castCard__bio {
+    -webkit-line-clamp: 3;
+    min-height: 0;
+    font-size: 11.5px;
+  }
+  .castCard__quote {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+  .castHead__title {
+    font-size: 32px;
+  }
+  .castBriefing {
+    padding: 11px 14px;
+    gap: 6px;
+    max-height: 205px;
+  }
+  .castCta {
+    padding: 11px 14px;
+    gap: 8px;
+  }
+  .castCta__actions .btn--xl {
+    height: 46px;
+  }
+  .revealPanel {
+    padding-top: 14px;
+  }
+  .revealPanel__name {
+    font-size: 34px;
+  }
+  .revealPanel__story {
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .revealSection {
+    margin-top: 11px;
+  }
+  .revealTest {
+    padding: 6px 9px;
+  }
+  .judgingHead {
+    top: 4px;
+  }
+  .judgingHead h1 {
+    font-size: 38px;
+  }
+  .judgingMain {
+    top: 122px;
+  }
+  .judgeDetail {
+    top: 120px;
+  }
+  .judgeIntro {
+    padding: 13px 16px;
+    gap: 10px;
+  }
+  .judgeCard__body p {
+    font-size: 11.5px;
+  }
+  .workbench {
+    top: 8px;
+    bottom: 8px;
+  }
+  .forge-layout .buildCard {
+    bottom: 10px;
+  }
+  .forge-layout .rivals {
+    top: 10px;
+  }
+  .step {
+    padding-top: 14px;
+  }
+  .stepIntro__title {
+    font-size: 23px;
+  }
+  .mg__title {
+    font-size: 23px;
+  }
+  .heat__dial {
+    max-width: 322px;
+  }
+  .titleTicket__career {
+    padding-top: 9px;
+    padding-bottom: 8px;
+    gap: 4px;
+  }
+}
+
+/* 触屏与减少动态 */
+@media (hover: none) {
+  .btn:hover:not(:disabled),
+  .steelCard:hover,
+  .techCard:hover,
+  .mediumCard:hover,
+  .finishCard:hover,
+  .materialCard:hover,
+  .pkgCard:hover,
+  .refineCard:hover,
+  .scoreRow:hover,
+  .pauseAction:hover,
+  .icon-btn:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-stage__grain,
+  .liveDot__pulse,
+  .forge-loader__icon,
+  .timer--critical,
+  .mg-dot--current,
+  .championBanner__rays,
+  .ftBoard__mystery b {
+    animation: none !important;
+  }
+  .confettiLayer {
+    display: none;
+  }
+}

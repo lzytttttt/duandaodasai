@@ -1,0 +1,120 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+const outDir = '.shots/edge';
+fs.mkdirSync(outDir, { recursive: true });
+const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const browser = await chromium.launch({ executablePath: edge, headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--autoplay-policy=no-user-gesture-required', '--window-size=1440,900'] });
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const logs = [];
+page.on('console', (m) => { if (m.type() === 'error') logs.push('[error] ' + m.text().slice(0, 300)); });
+page.on('pageerror', (e) => logs.push('[pageerror] ' + e.message));
+const shot = async (n) => { await page.waitForTimeout(500); await page.screenshot({ path: `${outDir}/${n}.png` }); console.log('shot', n); };
+try {
+  await page.goto('http://127.0.0.1:5173/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2800);
+  // 直接驱动 store 链，完成前两回合
+  const r1 = await page.evaluate(() => {
+    const s = window.__forgeStore.getState();
+    s.startEpisode(1);
+    s.beginRound1();
+    s.commitSteel('5160');
+    s.startForge(['coldforge', 'sanmai']);
+    s.finishForge(94);
+    s.startHeat('polymer', ['clayhamon', 'doubletemper']);
+    s.finishHeat('perfect');
+    s.startGrind(20, ['convex', 'mirror']);
+    s.finishGrind(94);
+    s.submitRound1('hone');
+    const st = window.__forgeStore.getState();
+    return { screen: st.screen, playerAvg: st.evaluation?.judgeAvg?.player, ranking: st.evaluation?.ranking, eliminated: st.evaluation?.eliminatedId, alive: st.episode?.smiths.find(x => x.isPlayer)?.alive };
+  });
+  console.log('R1:', JSON.stringify(r1));
+  if (!r1.alive) throw new Error('player eliminated in R1');
+  const r2 = await page.evaluate(() => {
+    let s = window.__forgeStore.getState();
+    s.continueAfterJudging();
+    s = window.__forgeStore.getState();
+    if (s.round !== 2) throw new Error('did not enter R2: ' + s.screen + ' r=' + s.round);
+    s.commitHandle('brass_guard', 'antler');
+    s.startAssembly('pinned');
+    s.finishAssembly(94);
+    s.startContour('inlay');
+    s.finishContour(94);
+    s.submitRound2('hand_polish');
+    const st = window.__forgeStore.getState();
+    return { screen: st.screen, playerTotal: st.evaluation?.finalTotals?.player, ranking: st.evaluation?.ranking, alive: st.episode?.smiths.find(x => x.isPlayer)?.alive };
+  });
+  console.log('R2:', JSON.stringify(r2));
+  if (!r2.alive) throw new Error('player eliminated in R2');
+  const finalInfo = await page.evaluate(() => {
+    let s = window.__forgeStore.getState();
+    s.continueAfterJudging();
+    s = window.__forgeStore.getState();
+    if (s.screen !== 'weaponReveal') throw new Error('not weaponReveal: ' + s.screen);
+    s.enterFinalForge();
+    s.commitFinalSteel('w2');
+    s.startFinalForge(['folding', 'coldforge']);
+    s.finishFinalForge(94);
+    s.startFinalHeat('polymer', ['clayhamon', 'doubletemper']);
+    s.finishFinalHeat('perfect');
+    s.startFinalGrind(17, ['convex', 'mirror']);
+    s.finishFinalGrind(94);
+    s.commitFinalHandle('katana_tsuka');
+    s.submitFinal('final_hone');
+    s = window.__forgeStore.getState();
+    if (s.screen !== 'finalTests') throw new Error('not finalTests: ' + s.screen);
+    const ep = s.episode;
+    const rivalIdx = ep.smiths.findIndex((x) => !x.isPlayer && x.alive);
+    if (rivalIdx < 0) throw new Error('no rival finalist');
+    const rival = ep.smiths[rivalIdx];
+    const smiths = ep.smiths.map((x, i) => {
+      if (i !== rivalIdx) return x;
+      const plan = x.aiPlan;
+      const boostJudge = plan.r3.judgeScores.map((j) => ({ ...j, score: 9.9 }));
+      const boostTests = plan.r3.testScores.map((t) => ({ ...t, score: 9.9, grade: 'perfect' }));
+      return { ...x, aiPlan: { ...plan, r3: { ...plan.r3, judgeAvg: 9.9, testsAvg: 9.9, judgeScores: boostJudge, testScores: boostTests } } };
+    });
+    window.__forgeStore.setState({ episode: { ...ep, smiths } });
+    // 用“不错”的临场时机完成三项测试，让对手以 9.9 夺冠
+    for (let i = 0; i < 3; i++) {
+      const st = window.__forgeStore.getState();
+      st.submitTestResult('good');
+      st.advanceTest();
+    }
+    window.__forgeStore.getState().finishFinalTests();
+    const st = window.__forgeStore.getState();
+    return { screen: st.screen, judgingRound: st.judgingRound, winnerId: st.evaluation?.winnerId, totals: st.evaluation?.finalTotals, tests: st.evaluation?.testsAvg, rival: rival.name, rivalId: rival.id, playerCraft: st.final?.judgeAvg };
+  });
+  console.log('Final (before UI):', JSON.stringify(finalInfo));
+  await page.waitForSelector('.judgeIntro', { timeout: 8000 });
+  await shot('10-runnerup-judging-intro');
+  await page.getByRole('button', { name: /亮出工艺评审分/ }).click();
+  await page.waitForTimeout(2000);
+  await shot('11-runnerup-craft');
+  await page.getByRole('button', { name: /亮出实战测试成绩/ }).click();
+  await page.waitForTimeout(2200);
+  await shot('12-runnerup-tests');
+  await page.getByRole('button', { name: /揭晓最终冠军/ }).click();
+  await page.waitForTimeout(2800);
+  await shot('13-runnerup-verdict');
+  console.log('verdict:', (await page.locator('.finalVerdict').innerText()).replace(/\s+/g, ' ').slice(0, 420));
+  const cont = (await page.locator('.verdict__foot .btn').innerText()).trim();
+  console.log('continue:', cont);
+  await page.locator('.verdict__foot .btn').click();
+  await page.waitForTimeout(1600);
+  await page.waitForSelector('.finaleHero');
+  await shot('14-runnerup-finale');
+  const fin = await page.evaluate(() => { const s = window.__forgeStore.getState(); return { outcome: s.finaleOutcome, eliminatedRound: s.eliminatedRound, career: { eps: s.career.episodesPlayed, runnerUps: s.career.runnerUps, earnings: s.career.earnings } }; });
+  console.log('finale state:', JSON.stringify(fin));
+  console.log('finale card:', (await page.locator('.finaleCard').innerText()).replace(/\s+/g, ' ').slice(0, 420));
+  console.log('finale hero:', (await page.locator('.finaleHero').innerText()).replace(/\s+/g, ' ').slice(0, 260));
+  console.log('logs:', logs.join('\n') || '(none)');
+} catch (e) {
+  console.error('FAILED', e.message);
+  await page.screenshot({ path: `${outDir}/runnerup-error.png` }).catch(() => {});
+  console.log((await page.locator('body').innerText().catch(() => '')).slice(0, 1000));
+  console.log('logs:', logs.join('\n') || '(none)');
+  process.exitCode = 1;
+} finally { await browser.close(); }

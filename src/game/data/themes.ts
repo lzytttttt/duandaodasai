@@ -1,0 +1,122 @@
+import type { DifficultyDef, Difficulty, ThemeDef } from '../types';
+
+export const THEMES: ThemeDef[] = [
+  {
+    id: 'classic',
+    name: '经典锻造夜',
+    tagline: '钢与火，最纯粹的对话',
+    badge: 'CLASSIC NIGHT',
+    accent: '#f0a04b',
+    hostLine: '今晚，没有借口，只有钢与火。',
+    briefing: '回到锻造的本质：选对钢、烧透火、打好铁。没有额外规则，也没有捷径，三位评委会用最挑剔的眼光审视每一个细节。',
+    ruleText: '标准评分 · 无额外偏好 · 基本功决定一切',
+    tips: ['均衡选材，稳妥淬火', '把握节奏，别让热处理成为短板', '留一点时间给最后精修'],
+    favoredTechIds: [],
+    metricBonus: {},
+    r2MetricBonus: {},
+    heatFlawScale: 1,
+    r2CarryRatio: 0.25,
+    aiSkillMod: {},
+    timers: { r1: 360, r2: 270, r3: 420 },
+  },
+  {
+    id: 'pattern',
+    name: '花纹狂潮',
+    tagline: '让钢，在火中开出花来',
+    badge: 'PATTERN FEVER',
+    accent: '#e9b45a',
+    hostLine: '今晚，钢要开花！',
+    briefing: '评审想看到层叠的钢纹与费尽心思的工艺。折叠、扭转、罐焖与覆土烧刃都能让你的刀身身价倍增——但别为了炫技把工时烧光。',
+    ruleText: '花纹工艺加成 ×1.35 · 图案 +4、完成度 +1 · 对手更擅长炫技',
+    tips: ['优先折叠 / 扭转 / 罐焖等花纹工艺', '覆土烧刃同时带来刃纹与更安全的淬火', '第二回合的工艺美感同样有加分'],
+    favoredTechIds: ['folding', 'twist', 'canister', 'clayhamon'],
+    metricBonus: { pattern: 4, finish: 1 },
+    r2MetricBonus: { beauty: 3 },
+    heatFlawScale: 1,
+    r2CarryRatio: 0.25,
+    aiSkillMod: { finish: 5, edge: 1 },
+    timers: { r1: 360, r2: 270, r3: 420 },
+  },
+  {
+    id: 'heat',
+    name: '炉火试炼',
+    tagline: '火候差一度，冠军差一步',
+    badge: 'TRIAL BY FIRE',
+    accent: '#ff7a3c',
+    hostLine: '火候差一度，冠军差一步。',
+    briefing: '今晚，热处理是唯一的主角！评审对淬火时机与内应力零容忍，稍有不慎，刀身就会在评审桌上当众开裂。',
+    ruleText: '热处理指标 +4 · 热处理瑕疵惩罚 ×1.25 · 对手更懂火候',
+    tips: ['稳妥选油淬或聚合物，别被盐水诱惑', '把入淬时机卡在完美区', '覆土烧刃与多次回火能救回不少分数'],
+    favoredTechIds: ['clayhamon', 'doubletemper', 'differential'],
+    metricBonus: { heat: 4 },
+    r2MetricBonus: {},
+    heatFlawScale: 1.25,
+    r2CarryRatio: 0.25,
+    aiSkillMod: { heat: 5, edge: 1 },
+    timers: { r1: 360, r2: 270, r3: 420 },
+  },
+  {
+    id: 'handle',
+    name: '巧手之夜',
+    tagline: '刀身决定下限，刀柄决定上限',
+    badge: 'MASTER OF HANDLES',
+    accent: '#d4b47c',
+    hostLine: '刀身决定下限，刀柄决定上限。',
+    briefing: '刀柄不只是配件。舒适的握持、严丝合缝的装配与漂亮的表面处理，今晚会得到评审的特别青睐。第二回合的表现，几乎决定谁能走进决赛。',
+    ruleText: '第二回合舒适 +4、美感 +4 · 刀身延续分仅占 15% · 对手的握柄功夫更扎实',
+    tips: ['护手与柄材要匹配你的握持风格', '装配对位与握柄塑形别失误', '留时间做精修，舒适与美感都能再加分'],
+    favoredTechIds: [],
+    metricBonus: {},
+    r2MetricBonus: { comfort: 4, beauty: 4 },
+    heatFlawScale: 1,
+    r2CarryRatio: 0.15,
+    aiSkillMod: { handle: 5, finish: 2 },
+    timers: { r1: 360, r2: 270, r3: 420 },
+  },
+];
+
+export const THEME_MAP: Record<string, ThemeDef> = Object.fromEntries(THEMES.map((t) => [t.id, t]));
+
+export function getTheme(id: string | undefined): ThemeDef {
+  return (id && THEME_MAP[id]) || THEMES[0];
+}
+
+export const DIFFICULTIES: DifficultyDef[] = [
+  {
+    id: 'novice',
+    label: '学徒工坊',
+    tagline: '初登赛场 · 轻松上手',
+    desc: '对手偶有失误，容错率较高，适合第一次参加锻刀大赛的你。',
+    baseSkill: 46,
+    spread: 6,
+    performanceJitter: 7,
+    growthPerEpisode: 0.7,
+    bonusLabel: '容错较高',
+  },
+  {
+    id: 'journeyman',
+    label: '职业刀匠',
+    tagline: '棋逢对手 · 推荐体验',
+    desc: '每位对手都有拿手绝活，需要稳扎稳打、减少失误才能笑到最后。',
+    baseSkill: 61,
+    spread: 7,
+    performanceJitter: 7,
+    growthPerEpisode: 0.9,
+    bonusLabel: '标准挑战',
+  },
+  {
+    id: 'master',
+    label: '大师殿堂',
+    tagline: '冠军云集 · 极限挑战',
+    desc: '这里的每一位对手都曾捧起过冠军腰带。任何一次淬火失误，都可能让你止步当场。',
+    baseSkill: 75,
+    spread: 8,
+    performanceJitter: 6.5,
+    growthPerEpisode: 1.0,
+    bonusLabel: '极限挑战',
+  },
+];
+
+export const DIFFICULTY_MAP: Record<Difficulty, DifficultyDef> = Object.fromEntries(
+  DIFFICULTIES.map((d) => [d.id, d]),
+) as Record<Difficulty, DifficultyDef>;
